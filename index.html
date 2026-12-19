@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linux CheatSheets</title>
+  <meta name="description" content="Clean, distro-specific Linux command cheat sheets for Debian, Fedora, and Arch.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#/" aria-label="Linux CheatSheets home">
+      <span class="brand-mark">&gt;_</span>
+      <span>Linux CheatSheets</span>
+    </a>
+  </header>
+
+  <main id="app"></main>
+
+  <template id="home-template">
+    <section class="home-shell">
+      <div class="hero">
+        <p class="eyebrow">Command reference</p>
+        <h1>Choose your distro</h1>
+        <p class="hero-copy">Focused cheat sheets for the commands you use most.</p>
+      </div>
+
+      <div class="distro-grid" aria-label="Choose a Linux distribution">
+        <a class="distro-card debian" href="#/debian" aria-label="Open Debian cheat sheets">
+          <span class="distro-image"><img src="debian-logo.png" alt="Debian"></span>
+          <span class="distro-name">Debian</span>
+          <span class="distro-action">View cheat sheet <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="distro-card fedora" href="#/fedora" aria-label="Open Fedora cheat sheets">
+          <span class="distro-image"><img src="fedora-logo.png" alt="Fedora"></span>
+          <span class="distro-name">Fedora</span>
+          <span class="distro-action">View cheat sheet <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="distro-card arch" href="#/arch" aria-label="Open Arch Linux cheat sheets">
+          <span class="distro-image"><img src="arch-logo.png" alt="Arch Linux"></span>
+          <span class="distro-name">Arch Linux</span>
+          <span class="distro-action">View cheat sheet <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
