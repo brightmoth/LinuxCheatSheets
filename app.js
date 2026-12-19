@@ -485,7 +485,7 @@ function renderDistro(key) {
             <h1>${distro.name}</h1>
             <p>Linux command cheat sheet</p>
           </div>
-          <button class="download-button" type="button" id="download-pdf">Download PDF</button>
+          <button class="download-button" type="button" id="download-pdf">Download full PDF</button>
         </header>
         <div class="search-wrap">
           <input id="command-search" type="search" placeholder="Search commands..." aria-label="Search commands">
@@ -515,11 +515,19 @@ async function loadMarkdown(key) {
     ).join(""));
 
     document.querySelector(".sidebar-nav").innerHTML = sections.map(section =>
-      `<a href="#/${key}/${slugify(section.title)}">${escapeHtml(section.title)}</a>`
+      (() => {
+        const slug = slugify(section.title);
+        return `<div class="sidebar-section">
+          <a href="#/${key}/${slug}">${escapeHtml(section.title)}</a>
+          <button class="section-download" type="button" data-section="${slug}" title="Download ${escapeHtml(section.title)} PDF" aria-label="Download ${escapeHtml(section.title)} PDF">PDF</button>
+        </div>`;
+      })()
     ).join("");
 
     setupSectionNav();
     setupSearch();
+    setupSectionDownloads(key);
+    prepareSectionPrint();
     const hashSection = location.hash.match(/^#\/[^/]+\/(.+)$/)?.[1];
     if (hashSection) requestAnimationFrame(() => document.getElementById(hashSection)?.scrollIntoView());
   } catch (error) {
@@ -649,6 +657,30 @@ function setupSectionNav() {
     links.forEach(item => item.classList.remove("active"));
     link.classList.add("active");
   }));
+}
+
+function setupSectionDownloads(key) {
+  document.querySelectorAll(".section-download").forEach(button => {
+    button.addEventListener("click", () => {
+      const section = button.dataset.section;
+      const url = `${location.pathname}?print=${encodeURIComponent(section)}#/${key}/${section}`;
+      window.open(url, "_blank", "noopener");
+    });
+  });
+}
+
+function prepareSectionPrint() {
+  const section = new URLSearchParams(location.search).get("print");
+  if (!section) return;
+
+  document.body.classList.add("section-print");
+  document.querySelectorAll(".markdown-section").forEach(item => {
+    item.classList.toggle("print-target", item.id === section);
+  });
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => window.print());
+  });
 }
 
 function escapeHtml(value) {
